@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Transaction History
+{% endblock %}
+
+{% block main %}
+    <h2 class="mb-4 text-center">📊 Your Transaction History</h2>
+
+    <table class="table table-hover text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Symbol</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if transactions %}
+                {% for transaction in transactions %}
+                    <tr>
+                        <td><strong>{{ transaction.symbol }}</strong></td>
+                        <td>{{ transaction.shares }}</td>
+                        <td>{{ transaction.price | usd }}</td>
+                        <td>{{ transaction.timestamp }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-muted">No transactions found.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}

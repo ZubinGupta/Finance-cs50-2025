@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell Stocks
+{% endblock %}
+
+{% block main %}
+    <h2 class="mb-4 text-center">Sell Stocks</h2>
+    <form action="/sell" method="post" class="mx-auto" style="max-width: 300px;">
+        <div class="mb-3">
+            <label for="symbol" class="form-label">Select Stock Symbol</label>
+            <select class="form-select" name="symbol" id="symbol" required>
+                <option value="" disabled selected>Select a stock</option>
+                {% for stock in stocks %}
+                    <option value="{{ stock.symbol }}">{{ stock.symbol }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <input autocomplete="off" class="form-control text-center" name="shares" placeholder="Shares" type="number" min="1" step="1" required>
+        </div>
+        <button class="btn btn-danger w-100" type="submit">Sell</button>
+    </form>
+
+    {% if stocks|length == 0 %}
+        <div class="text-muted mt-3">You have no stocks to sell.</div>
+    {% endif %}
+{% endblock %}
